@@ -1,0 +1,30 @@
+{
+  "verified_at": "2026-12-04T09:14:58.590655+00:00",
+  "endpoint_url": "http://127.0.0.1:4566",
+  "floci_version": "2.6.0",
+  "floci_edition": "community",
+  "s3_service_status": "running",
+  "buckets_discovered": [
+    "dr-backup-storage",
+    "dr-primary-storage"
+  ],
+  "primary_bucket": "dr-primary-storage",
+  "primary_object_keys": [
+    "records/REC-1001-96A9.json",
+    "records/REC-1002-22E4.json",
+    "records/REC-1003-D149.json",
+    "records/REC-1004-4EE5.json"
+  ],
+  "backup_bucket": "dr-backup-storage",
+  "backup_object_keys": [
+    "_metadata/backups.json",
+    "latest/records/REC-1001-96A9.json",
+    "latest/records/REC-1002-22E4.json",
+    "latest/records/REC-1003-D149.json",
+    "latest/records/REC-1004-4EE5.json",
+    "snapshots/BKP-20261204-091457-B66A/records/REC-1001-96A9.json",
+    "snapshots/BKP-20261204-091457-B66A/records/REC-1002-22E4.json",
+    "snapshots/BKP-20261204-091457-B66A/records/REC-1003-D149.json",
+    "snapshots/BKP-20261204-091457-B66A/records/REC-1004-4EE5.json"
+  ]
+}

@@ -1,0 +1,8 @@
+test_id,test_name,expected_result,actual_result,status
+TEST 1,Normal record creation,New records stored in Primary S3 bucket and returned in GET /api/records,Created 4 records; GET /api/records returned 4 records and Floci bucket 'dr-primary-storage' holds 4 S3 objects.,PASS
+TEST 2,Backup creation,All 4 primary records copied to Backup S3 bucket; overwrite without confirmation blocked (HTTP 409),Backup BKP-20261204-091457-B66A copied 4 records to Floci bucket 'dr-backup-storage' (4 S3 objects) in 21.3 ms; unconfirmed overwrite returned HTTP 409.,PASS
+TEST 3,Primary storage failure,Primary storage marked FAILED/unavailable; reads blocked with HTTP 503,Added 2 post-backup records (total 6); simulated failure marked primary unavailable and GET /api/records returned HTTP 503.,PASS
+TEST 4,Recovery,Backup records restored to Primary S3 storage successfully,Restored 4 records from BKP-20261204-091457-B66A into Floci bucket 'dr-primary-storage' (4 S3 objects); primary online.,PASS
+TEST 5,Data loss verification,2 records created after the last backup identified as missing in recovery metrics,"Metrics identified 2 missing records (33.33% loss): Post-Backup Client 2, Post-Backup Client 1.",PASS
+TEST 6,Recovery time,Actual recovery duration measured (> 0 ms) and exposed alongside configured RTO,Measured actual recovery duration: 15.2 ms (0.0152 s) vs configured RTO 5.0 s [WITHIN_TARGET].,PASS
+TEST 7,Operation during failure,"Manual write, synthetic batch write, and backup rejected with HTTP 503 during failure","Manual write (503), synthetic write (503), and backup (503) all rejected during primary outage.",PASS

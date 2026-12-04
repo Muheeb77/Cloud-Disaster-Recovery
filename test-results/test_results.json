@@ -1,0 +1,57 @@
+{
+  "suite": "Cloud Disaster Recovery (Case 10) - Floci S3 Integration",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "results": [
+    {
+      "test_id": "TEST 1",
+      "test_name": "Normal record creation",
+      "expected_result": "New records stored in Primary S3 bucket and returned in GET /api/records",
+      "actual_result": "Created 4 records; GET /api/records returned 4 records and Floci bucket 'dr-primary-storage' holds 4 S3 objects.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 2",
+      "test_name": "Backup creation",
+      "expected_result": "All 4 primary records copied to Backup S3 bucket; overwrite without confirmation blocked (HTTP 409)",
+      "actual_result": "Backup BKP-20261204-091457-B66A copied 4 records to Floci bucket 'dr-backup-storage' (4 S3 objects) in 21.3 ms; unconfirmed overwrite returned HTTP 409.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 3",
+      "test_name": "Primary storage failure",
+      "expected_result": "Primary storage marked FAILED/unavailable; reads blocked with HTTP 503",
+      "actual_result": "Added 2 post-backup records (total 6); simulated failure marked primary unavailable and GET /api/records returned HTTP 503.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 4",
+      "test_name": "Recovery",
+      "expected_result": "Backup records restored to Primary S3 storage successfully",
+      "actual_result": "Restored 4 records from BKP-20261204-091457-B66A into Floci bucket 'dr-primary-storage' (4 S3 objects); primary online.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 5",
+      "test_name": "Data loss verification",
+      "expected_result": "2 records created after the last backup identified as missing in recovery metrics",
+      "actual_result": "Metrics identified 2 missing records (33.33% loss): Post-Backup Client 2, Post-Backup Client 1.",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 6",
+      "test_name": "Recovery time",
+      "expected_result": "Actual recovery duration measured (> 0 ms) and exposed alongside configured RTO",
+      "actual_result": "Measured actual recovery duration: 15.2 ms (0.0152 s) vs configured RTO 5.0 s [WITHIN_TARGET].",
+      "status": "PASS"
+    },
+    {
+      "test_id": "TEST 7",
+      "test_name": "Operation during failure",
+      "expected_result": "Manual write, synthetic batch write, and backup rejected with HTTP 503 during failure",
+      "actual_result": "Manual write (503), synthetic write (503), and backup (503) all rejected during primary outage.",
+      "status": "PASS"
+    }
+  ]
+}
